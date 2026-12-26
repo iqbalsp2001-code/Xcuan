@@ -9,29 +9,29 @@
 :root{--bg:#07070a;--panel:#15151b;--panel2:#1b1b23;--line:#30303a;--pink:#ff5b88;--pink2:#e83d70;--text:#f5f3f7;--muted:#aaa7b2}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button,input{font:inherit}button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:22px 22px 70px}
-.top{display:flex;align-items:center;gap:20px;padding:22px 26px;border:1px solid var(--line);border-radius:34px;background:#14141a;box-shadow:0 12px 35px #0005}
-.brand-icon{width:86px;height:86px;border:2px solid #713047;border-radius:28px;display:grid;place-items:center;color:var(--pink);flex:none}
-.brand-icon svg{width:45px;height:45px;fill:currentColor}
-.eyebrow{color:var(--pink);font-weight:800;font-size:18px;letter-spacing:.04em;margin-bottom:8px}
-.brand-name{font-size:clamp(25px,5vw,42px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.app{max-width:720px;margin:auto;padding:22px 22px 70px}
+.top{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--line);border-radius:34px;background:#14141a;box-shadow:0 12px 35px #0005}
+.brand-icon{width:60px;height:60px;border:2px solid #713047;border-radius:20px;display:grid;place-items:center;color:var(--pink);flex:none}
+.brand-icon svg{width:30px;height:30px;fill:currentColor}
+.eyebrow{color:var(--pink);font-weight:800;font-size:12px;letter-spacing:.08em;margin-bottom:4px}
+.brand-name{font-size:clamp(20px,3.5vw,28px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
 .top-actions{margin-left:auto;display:flex;gap:8px}
 .icon-btn{border:1px solid var(--line);background:#202027;color:#eee;border-radius:14px;padding:11px 13px}
-.section-title{font-size:24px;font-weight:750;margin:42px 8px 22px}
+.section-title{font-size:18px;font-weight:750;margin:30px 8px 14px}
 .folder-list{display:grid;gap:16px}
-.folder-row,.back-row{width:100%;min-height:104px;display:flex;align-items:center;gap:26px;padding:20px 28px;border:1px solid var(--line);border-radius:32px;background:var(--panel);color:var(--text);text-align:left;transition:.16s}
+.folder-row,.back-row{width:100%;min-height:72px;display:flex;align-items:center;gap:18px;padding:14px 22px;border:1px solid var(--line);border-radius:32px;background:var(--panel);color:var(--text);text-align:left;transition:border-color .16s,background .16s,transform .16s}
 .folder-row:hover,.back-row:hover{border-color:#854057;background:#1b171e;transform:translateY(-1px)}
-.folder-row svg{width:48px;height:48px;fill:var(--pink);flex:none}
-.folder-row span{font-size:clamp(19px,3.5vw,28px);overflow-wrap:anywhere}
-.back-row{color:var(--pink);font-size:25px;font-weight:750;min-height:88px}
+.folder-row svg{width:34px;height:34px;fill:var(--pink);flex:none}
+.folder-row span{font-size:clamp(15px,2vw,18px);overflow-wrap:anywhere}
+.back-row{color:var(--pink);font-size:17px;font-weight:750;min-height:60px}
 .breadcrumb{color:var(--muted);margin:16px 8px 0;font-size:14px}
 .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
 .video-card{min-width:0}
-.thumb{position:relative;aspect-ratio:1/1.12;width:100%;border-radius:28px;overflow:hidden;background:#22212a;border:1px solid #37333d;display:block;padding:0}
+.thumb{position:relative;aspect-ratio:3/4;width:100%;border-radius:28px;overflow:hidden;background:#22212a;border:1px solid #37333d;display:block;padding:0}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(255,82,132,.91);box-shadow:0 5px 25px #0005}
 .play svg{width:29px;height:29px;fill:white;margin-left:4px}
-.filename{display:flex;align-items:center;gap:10px;margin:12px 4px 0;font-size:18px;overflow-wrap:anywhere}
+.filename{display:flex;align-items:center;gap:10px;margin:12px 4px 0;font-size:15px;overflow-wrap:anywhere}
 .filename svg{width:21px;height:21px;fill:var(--pink);flex:none}
 .empty{padding:26px;border:1px dashed #41404a;border-radius:20px;color:var(--muted);text-align:center}
 .toolbar{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;gap:8px}
@@ -57,7 +57,31 @@ button,input{font:inherit}button{cursor:pointer}
 .admin-item .item-name{flex:1;overflow-wrap:anywhere}.admin-item button{border:1px solid #45434d;background:#24242c;color:#fff;border-radius:9px;padding:8px 10px}
 .hint{color:var(--muted);font-size:13px;line-height:1.5}
 .hidden{display:none!important}
-@media(max-width:600px){.app{padding:16px 16px 90px}.top{padding:16px;border-radius:27px;gap:14px}.brand-icon{width:68px;height:68px;border-radius:22px}.brand-icon svg{width:36px}.folder-row{min-height:82px;padding:16px 20px;border-radius:26px;gap:18px}.folder-row svg{width:38px;height:38px}.back-row{min-height:76px;font-size:22px}.section-title{font-size:21px;margin-top:34px}.video-grid{gap:20px 13px}.thumb{border-radius:22px}.play{width:58px;height:58px}.play svg{width:23px}.filename{font-size:14px;gap:7px;margin-top:9px}.filename svg{width:17px}.top-actions .icon-btn{padding:9px}.admin-inner{padding:17px}.admin-item{flex-wrap:wrap}.admin-item .item-name{min-width:100%}}
+.login-page{position:fixed;inset:0;z-index:38;background:var(--bg);display:none;overflow:auto;padding:16px}
+.login-page.open{display:flex}
+.login-box{width:min(360px,100%);margin:auto;background:#17171e;border:1px solid var(--line);border-radius:22px;padding:24px}
+.login-box h2{margin:0 0 4px;font-size:20px}
+.login-box .modal-actions button{flex:1}
+.login-error{display:none;background:#572333;color:#ffdce6;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5}
+.login-error.show{display:block}
+@media(max-width:600px){.app{padding:14px 12px 90px}.top{padding:14px;border-radius:22px;gap:12px}.brand-icon{width:50px;height:50px;border-radius:16px}.brand-icon svg{width:26px}.folder-row{min-height:60px;padding:11px 16px;border-radius:18px;gap:14px}.folder-row svg{width:28px;height:28px}.back-row{min-height:52px;font-size:15px}.section-title{font-size:16px;margin:24px 6px 12px}.video-grid{grid-template-columns:minmax(0,1fr);gap:20px}.thumb{border-radius:20px}.play{width:62px;height:62px}.play svg{width:24px}.filename{font-size:14px;gap:8px;margin-top:9px}.filename svg{width:17px}.top-actions .icon-btn{padding:9px 11px}.admin-inner{padding:17px}.admin-item{flex-wrap:wrap}.admin-item .item-name{min-width:100%}}
+/* ukuran ringkas */
+.brand-name{font-size:clamp(18px,3vw,23px)}.eyebrow{font-size:10px}
+.section-title{font-size:15px;margin:20px 6px 10px}
+.folder-list{gap:9px}.folder-row{min-height:52px;padding:8px 16px;border-radius:16px;gap:13px}
+.folder-row span{font-size:14px}.folder-row svg{width:25px;height:25px}
+.back-row{min-height:46px;font-size:14px;border-radius:16px;padding:8px 16px}
+.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.filename{font-size:12px;gap:6px;margin-top:7px}.filename svg{width:14px;height:14px}
+.play{width:48px;height:48px}.play svg{width:19px;height:19px}
+.overlay .play{width:100px;height:100px}.overlay .play svg{width:40px;height:40px}
+.admin-toggle{font-size:13px;padding:11px 15px}
+@media(max-width:600px){.app{padding:10px 10px 90px}.top{padding:11px 13px;border-radius:18px}.brand-icon{width:42px;height:42px;border-radius:13px}.brand-icon svg{width:22px}.video-grid{gap:14px 10px}.thumb{border-radius:16px}}
+.login-box{text-align:center;border-color:#8a6a2f;box-shadow:0 0 40px #d4a84b22}
+.login-box .field{text-align:left}
+.vip-crown{width:52px;height:52px;fill:#e8bd5a;margin-bottom:6px}
+.login-box h2{color:#e8bd5a;letter-spacing:.04em}
+.login-box .primary{background:linear-gradient(135deg,#f6d98a,#c99a35);color:#241a05}
 </style>
 </head>
 <body>
@@ -76,10 +100,22 @@ button,input{font:inherit}button{cursor:pointer}
 
 <div class="toolbar"><button class="admin-toggle" onclick="openAdmin()">⚙ Kelola</button></div>
 
-<div class="overlay" id="viewer" onclick="closeViewer()">
-  <button class="close-view" aria-label="Tutup" onclick="event.stopPropagation();closeViewer()">×</button>
+<div class="overlay" id="viewer">
+  <button class="close-view" aria-label="Tutup" onclick="closeViewer()">×</button>
   <img id="viewerImage" alt="Pratinjau gambar penuh">
   <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.2a1.1 1.1 0 0 1 0 1.8l-11 7.2c-.7.5-1.6 0-1.6-.9z"/></svg></div>
+</div>
+
+<div class="login-page" id="loginPage">
+ <form class="login-box" onsubmit="login(event)" novalidate>
+  <svg class="vip-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5zM5 19.5h14V21H5z"/></svg>
+  <h2>VIP MEMBER</h2>
+  <p class="hint">Khusus member VIP. Silakan masuk dengan akun Anda.</p>
+  <div class="login-error" id="loginError" role="alert"></div>
+  <div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+  <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+  <div class="modal-actions"><button type="submit" class="primary">Masuk</button><button type="button" class="secondary" onclick="closeLogin()">Batal</button></div>
+ </form>
 </div>
 
 <div class="admin-panel" id="adminPanel">
@@ -121,6 +157,10 @@ button,input{font:inherit}button{cursor:pointer}
  </div>
 </div>
 <script>
+// ===== GANTI USERNAME DAN PASSWORD ADMIN DI SINI =====
+const ADMIN_USER="admin";
+const ADMIN_PASS="jesika123";
+// =====================================================
 const svgFolder='<svg viewBox="0 0 24 24"><path d="M10 4 12 6h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>';
 const svgVideo='<svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h8A2.5 2.5 0 0 1 16 6.5V8l5-3v14l-5-3v1.5a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 17.5z"/></svg>';
 const playMarkup='<div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.2a1.1 1.1 0 0 1 0 1.8l-11 7.2c-.7.5-1.6 0-1.6-.9z"/></svg></div>';
@@ -157,11 +197,19 @@ function render(){
  (node.videos||[]).forEach(video=>{const card=document.createElement("div");card.className="video-card";const btn=document.createElement("button");btn.className="thumb";btn.setAttribute("aria-label","Buka "+video.name);const img=document.createElement("img");img.src=video.image;img.alt=video.name;btn.append(img);btn.insertAdjacentHTML("beforeend",playMarkup);btn.onclick=()=>openViewer(video);const name=document.createElement("div");name.className="filename";name.innerHTML=svgVideo+`<span>${escapeHtml(video.name)}</span>`;card.append(btn,name);grid.append(card)});
  if(!node.folders?.length&&!node.videos?.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Folder ini masih kosong. Gunakan tombol Kelola untuk menambahkan konten.";grid.append(empty)}
  renderAdminLists();
+ peekVideos();
 }
+// Atur tinggi baris folder agar thumbnail pertama terlihat sekitar setengah
+function peekVideos(){const rows=[...document.querySelectorAll(".folder-row")],thumb=document.querySelector(".thumb");rows.forEach(r=>r.style.minHeight="");if(!rows.length||!thumb)return;const top=thumb.getBoundingClientRect().top+window.scrollY,extra=(window.innerHeight-thumb.offsetHeight/2-top)/rows.length,h=Math.max(44,Math.min(84,rows[0].offsetHeight+extra));rows.forEach(r=>r.style.minHeight=h+"px")}
+let lastWidth=window.innerWidth;
+window.addEventListener("resize",()=>{if(window.innerWidth!==lastWidth){lastWidth=window.innerWidth;peekVideos()}});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function openViewer(v){document.getElementById("viewerImage").src=v.image;document.getElementById("viewer").classList.add("open");document.body.style.overflow="hidden"}
 function closeViewer(){document.getElementById("viewer").classList.remove("open");document.body.style.overflow=""}
-function openAdmin(){document.getElementById("adminPanel").classList.add("open");document.getElementById("editSiteName").value=data.siteName;renderAdminLists()}
+function openAdmin(){document.getElementById("loginUser").value="";document.getElementById("loginPass").value="";document.getElementById("loginError").classList.remove("show");document.getElementById("loginPage").classList.add("open");document.body.style.overflow="hidden";document.getElementById("loginUser").focus()}
+function closeLogin(){document.getElementById("loginPage").classList.remove("open");document.body.style.overflow=""}
+function login(e){e.preventDefault();const u=document.getElementById("loginUser").value.trim(),p=document.getElementById("loginPass").value,err=document.getElementById("loginError");let msg="";if(!u||!p)msg="Username dan password wajib diisi.";else if(u!==ADMIN_USER||p!==ADMIN_PASS)msg="Akun tidak terdaftar. Periksa kembali username dan password.";if(msg){err.textContent=msg;err.classList.add("show");document.getElementById("loginPass").value="";return}closeLogin();showAdmin()}
+function showAdmin(){document.getElementById("adminPanel").classList.add("open");document.getElementById("editSiteName").value=data.siteName;renderAdminLists()}
 function closeAdmin(){document.getElementById("adminPanel").classList.remove("open")}
 function saveSiteName(){data.siteName=document.getElementById("editSiteName").value.trim()||"FILE EXPLORER";persist();render();alert("Nama website disimpan.")}
 function addFolder(){const name=document.getElementById("newFolderName").value.trim();if(!name)return alert("Masukkan nama folder.");current().folders.push({id:crypto.randomUUID(),name,folders:[],videos:[]});document.getElementById("newFolderName").value="";persist();render()}
@@ -177,7 +225,7 @@ function closeEdit(){document.getElementById("editModal").classList.remove("open
 async function saveEdit(){if(!editTarget)return;const arr=editTarget.type==="folder"?current().folders:current().videos;const item=arr.find(x=>x.id===editTarget.id);item.name=document.getElementById("modalName").value.trim()||item.name;if(editTarget.type==="video"){const file=document.getElementById("modalImage").files[0];if(file)item.image=await fileData(file)}persist();closeEdit();render()}
 function deleteItem(type,id){if(!confirm("Hapus item ini?"))return;const key=type==="folder"?"folders":"videos";current()[key]=current()[key].filter(x=>x.id!==id);persist();render()}
 function moveItem(type,id,delta){const arr=current()[type==="folder"?"folders":"videos"],i=arr.findIndex(x=>x.id===id),j=i+delta;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];persist();render()}
-function searchPrompt(){const q=prompt("Cari nama folder atau video:");if(!q)return;const hits=[];function walk(n,p){(n.folders||[]).forEach(f=>{if(f.name.toLowerCase().includes(q.toLowerCase()))hits.push("Folder: "+p.concat(f.name).join(" / "));walk(f,p.concat(f.name))});(n.videos||[]).forEach(v=>{if(v.name.toLowerCase().includes(q.toLowerCase()))hits.push("Video: "+p.join(" / ")+" — "+v.name)})}walk(data.root,[]);alert(hits.length?hits.join("\\n"):"Tidak ditemukan.")}
+function searchPrompt(){const q=prompt("Cari nama folder atau video:");if(!q)return;const hits=[];function walk(n,p){(n.folders||[]).forEach(f=>{if(f.name.toLowerCase().includes(q.toLowerCase()))hits.push("Folder: "+p.concat(f.name).join(" / "));walk(f,p.concat(f.name))});(n.videos||[]).forEach(v=>{if(v.name.toLowerCase().includes(q.toLowerCase()))hits.push("Video: "+p.join(" / ")+" — "+v.name)})}walk(data.root,[]);alert(hits.length?hits.join("\n"):"Tidak ditemukan.")}
 function exportData(){const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jesika-intan-backup.json";a.click();URL.revokeObjectURL(a.href)}
 function importData(ev){const file=ev.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!parsed.root||!parsed.siteName)throw 0;data=parsed;path=[];persist();render();alert("Cadangan berhasil diimpor.")}catch(e){alert("File cadangan tidak valid.")}};r.readAsText(file)}
 function resetDemo(){if(!confirm("Kembalikan seluruh isi ke contoh awal? Data saat ini akan diganti."))return;data=seed();path=[];persist();render();alert("Contoh awal dipulihkan.")}

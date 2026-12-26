@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080b">
+<title>JESIKA INTAN</title>
+<style>
+:root{--bg:#07070a;--panel:#15151b;--panel2:#1b1b23;--line:#30303a;--pink:#ff5b88;--pink2:#e83d70;--text:#f5f3f7;--muted:#aaa7b2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:22px 22px 70px}
+.top{display:flex;align-items:center;gap:20px;padding:22px 26px;border:1px solid var(--line);border-radius:34px;background:#14141a;box-shadow:0 12px 35px #0005}
+.brand-icon{width:86px;height:86px;border:2px solid #713047;border-radius:28px;display:grid;place-items:center;color:var(--pink);flex:none}
+.brand-icon svg{width:45px;height:45px;fill:currentColor}
+.eyebrow{color:var(--pink);font-weight:800;font-size:18px;letter-spacing:.04em;margin-bottom:8px}
+.brand-name{font-size:clamp(25px,5vw,42px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.top-actions{margin-left:auto;display:flex;gap:8px}
+.icon-btn{border:1px solid var(--line);background:#202027;color:#eee;border-radius:14px;padding:11px 13px}
+.section-title{font-size:24px;font-weight:750;margin:42px 8px 22px}
+.folder-list{display:grid;gap:16px}
+.folder-row,.back-row{width:100%;min-height:104px;display:flex;align-items:center;gap:26px;padding:20px 28px;border:1px solid var(--line);border-radius:32px;background:var(--panel);color:var(--text);text-align:left;transition:.16s}
+.folder-row:hover,.back-row:hover{border-color:#854057;background:#1b171e;transform:translateY(-1px)}
+.folder-row svg{width:48px;height:48px;fill:var(--pink);flex:none}
+.folder-row span{font-size:clamp(19px,3.5vw,28px);overflow-wrap:anywhere}
+.back-row{color:var(--pink);font-size:25px;font-weight:750;min-height:88px}
+.breadcrumb{color:var(--muted);margin:16px 8px 0;font-size:14px}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.video-card{min-width:0}
+.thumb{position:relative;aspect-ratio:1/1.12;width:100%;border-radius:28px;overflow:hidden;background:#22212a;border:1px solid #37333d;display:block;padding:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(255,82,132,.91);box-shadow:0 5px 25px #0005}
+.play svg{width:29px;height:29px;fill:white;margin-left:4px}
+.filename{display:flex;align-items:center;gap:10px;margin:12px 4px 0;font-size:18px;overflow-wrap:anywhere}
+.filename svg{width:21px;height:21px;fill:var(--pink);flex:none}
+.empty{padding:26px;border:1px dashed #41404a;border-radius:20px;color:var(--muted);text-align:center}
+.toolbar{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;gap:8px}
+.admin-toggle{background:var(--pink2);color:white;border:0;border-radius:50px;padding:14px 18px;font-weight:800;box-shadow:0 8px 25px #0008}
+.overlay{position:fixed;inset:0;background:#000;z-index:30;display:none;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.overlay img{width:100%;height:100%;object-fit:contain}
+.close-view{position:absolute;top:18px;left:18px;z-index:2;border:0;background:#15151bcc;color:#fff;border-radius:50%;width:48px;height:48px;font-size:30px}
+.overlay .play{width:100px;height:100px;pointer-events:none}
+.overlay .play svg{width:40px;height:40px}
+.modal-wrap{position:fixed;inset:0;z-index:40;background:#000b;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-wrap.open{display:flex}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#17171e;border:1px solid var(--line);border-radius:24px;padding:22px}
+.modal h2{margin:0 0 18px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:14px;color:#d8d5dd}.field input{width:100%;background:#0d0d12;border:1px solid #41404a;border-radius:12px;padding:13px;color:white}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:12px 16px;font-weight:700}.primary{background:var(--pink);color:#210811}.secondary{background:#30303a;color:white}.danger{background:#572333;color:#ffdce6}
+.admin-panel{position:fixed;inset:0;z-index:35;background:#0a0a0df2;display:none;overflow:auto;padding:20px}
+.admin-panel.open{display:block}
+.admin-inner{max-width:900px;margin:20px auto;background:#17171e;border:1px solid var(--line);border-radius:24px;padding:22px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-head h2{margin:0}.admin-section{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.admin-item{display:flex;align-items:center;gap:10px;padding:12px;background:#101015;border:1px solid #30303a;border-radius:14px;margin:9px 0}
+.admin-item .item-name{flex:1;overflow-wrap:anywhere}.admin-item button{border:1px solid #45434d;background:#24242c;color:#fff;border-radius:9px;padding:8px 10px}
+.hint{color:var(--muted);font-size:13px;line-height:1.5}
+.hidden{display:none!important}
+@media(max-width:600px){.app{padding:16px 16px 90px}.top{padding:16px;border-radius:27px;gap:14px}.brand-icon{width:68px;height:68px;border-radius:22px}.brand-icon svg{width:36px}.folder-row{min-height:82px;padding:16px 20px;border-radius:26px;gap:18px}.folder-row svg{width:38px;height:38px}.back-row{min-height:76px;font-size:22px}.section-title{font-size:21px;margin-top:34px}.video-grid{gap:20px 13px}.thumb{border-radius:22px}.play{width:58px;height:58px}.play svg{width:23px}.filename{font-size:14px;gap:7px;margin-top:9px}.filename svg{width:17px}.top-actions .icon-btn{padding:9px}.admin-inner{padding:17px}.admin-item{flex-wrap:wrap}.admin-item .item-name{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M10 4 12 6h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
+    <div><div class="eyebrow">FOLDER</div><div class="brand-name" id="siteName">JESIKA INTAN</div></div>
+    <div class="top-actions"><button class="icon-btn" title="Cari" onclick="searchPrompt()">⌕</button></div>
+  </header>
+  <div id="breadcrumb" class="breadcrumb"></div>
+  <h2 class="section-title">Folder</h2>
+  <div id="folderList" class="folder-list"></div>
+  <h2 class="section-title">Video</h2>
+  <div id="videoGrid" class="video-grid"></div>
+</div>
+
+<div class="toolbar"><button class="admin-toggle" onclick="openAdmin()">⚙ Kelola</button></div>
+
+<div class="overlay" id="viewer" onclick="closeViewer()">
+  <button class="close-view" aria-label="Tutup" onclick="event.stopPropagation();closeViewer()">×</button>
+  <img id="viewerImage" alt="Pratinjau gambar penuh">
+  <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.2a1.1 1.1 0 0 1 0 1.8l-11 7.2c-.7.5-1.6 0-1.6-.9z"/></svg></div>
+</div>
+
+<div class="admin-panel" id="adminPanel">
+ <div class="admin-inner">
+  <div class="admin-head"><h2>Kelola website</h2><button class="secondary" onclick="closeAdmin()">Tutup ✕</button></div>
+  <p class="hint">Perubahan disimpan di browser/perangkat ini (local storage). Untuk versi uji coba tidak diperlukan server atau database. Penyimpanan browser dapat dihapus oleh pengaturan browser.</p>
+  <div class="admin-section">
+   <h3>Pengaturan umum</h3>
+   <div class="field"><label>Nama website</label><input id="editSiteName"></div>
+   <button class="primary" onclick="saveSiteName()">Simpan nama</button>
+  </div>
+  <div class="admin-section">
+   <h3>Folder yang sedang dibuka</h3>
+   <div class="field"><label>Nama folder baru di dalam lokasi ini</label><input id="newFolderName" placeholder="Contoh: Liburan"></div>
+   <button class="primary" onclick="addFolder()">+ Tambah folder</button>
+   <div id="adminFolders"></div>
+  </div>
+  <div class="admin-section">
+   <h3>Video di lokasi ini</h3>
+   <div class="field"><label>Nama file video</label><input id="newVideoName" placeholder="Contoh: Video 01"></div>
+   <div class="field"><label>Gambar thumbnail</label><input id="newVideoImage" type="file" accept="image/*"></div>
+   <button class="primary" onclick="addVideo()">+ Tambah video</button>
+   <div id="adminVideos"></div>
+  </div>
+  <div class="admin-section">
+   <h3>Ekspor / impor cadangan</h3>
+   <p class="hint">Ekspor untuk menyimpan struktur folder dan gambar ke file JSON. Impor dapat memulihkan cadangan di browser lain. Simpan file cadangan dengan aman.</p>
+   <div class="modal-actions"><button class="secondary" onclick="exportData()">Ekspor cadangan</button><label class="secondary" style="cursor:pointer">Impor cadangan<input type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"></label><button class="danger" onclick="resetDemo()">Reset contoh</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="modal-wrap" id="editModal">
+ <div class="modal">
+  <h2 id="modalTitle">Edit</h2>
+  <div class="field"><label>Nama</label><input id="modalName"></div>
+  <div class="field" id="imageField"><label>Ganti thumbnail</label><input id="modalImage" type="file" accept="image/*"></div>
+  <div class="modal-actions"><button class="primary" onclick="saveEdit()">Simpan</button><button class="secondary" onclick="closeEdit()">Batal</button></div>
+ </div>
+</div>
+<script>
+const svgFolder='<svg viewBox="0 0 24 24"><path d="M10 4 12 6h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>';
+const svgVideo='<svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h8A2.5 2.5 0 0 1 16 6.5V8l5-3v14l-5-3v1.5a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 17.5z"/></svg>';
+const playMarkup='<div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.2a1.1 1.1 0 0 1 0 1.8l-11 7.2c-.7.5-1.6 0-1.6-.9z"/></svg></div>';
+const placeholder=(a,b)=>'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="700" fill="url(#g)"/><circle cx="300" cy="280" r="105" fill="#ffffff" opacity=".12"/><path d="M70 650 Q300 360 530 650" fill="#fff" opacity=".10"/><text x="300" y="610" fill="#fff" opacity=".75" font-size="30" text-anchor="middle" font-family="Arial">PREVIEW</text></svg>`);
+const seed=()=>({siteName:"JESIKA INTAN",root:{id:"root",folders:[
+{id:"f1",name:"INDARSNR",folders:[],videos:[]},
+{id:"f2",name:"IBU DAN ANAK EPS 5 - 6",folders:[],videos:[]},
+{id:"f3",name:"halococo",folders:[],videos:[]},
+{id:"f4",name:"GEPREK JEPANG",folders:[],videos:[]},
+{id:"f5",name:"Gym",folders:[],videos:[
+{id:"v1",name:"Video 01",image:placeholder("#d7b3c7","#65435e")},
+{id:"v2",name:"Video 02",image:placeholder("#9b6d6b","#22202a")},
+{id:"v3",name:"Video 03",image:placeholder("#534c6b","#c17b87")},
+{id:"v4",name:"Video 04",image:placeholder("#9d5b76","#28242d")}
+]}],videos:[
+{id:"v5",name:"Video 05",image:placeholder("#7a5970","#d5a8b8")},
+{id:"v6",name:"Video 06",image:placeholder("#76565b","#26232c")}
+]}});
+let data;
+try{data=JSON.parse(localStorage.getItem("ji-explorer-data"))||seed()}catch(e){data=seed()}
+let path=[],editTarget=null;
+function persist(){try{localStorage.setItem("ji-explorer-data",JSON.stringify(data))}catch(e){alert("Penyimpanan browser penuh. Coba gunakan gambar yang lebih kecil atau ekspor cadangan.");}}
+function current(){let node=data.root;for(const id of path){node=(node.folders||[]).find(x=>x.id===id);if(!node)return data.root;}return node;}
+function pathNames(){let node=data.root, names=[];for(const id of path){node=node.folders.find(x=>x.id===id);if(node)names.push(node.name)}return names;}
+function render(){
+ document.getElementById("siteName").textContent=data.siteName||"FILE EXPLORER";
+ document.getElementById("breadcrumb").textContent=path.length?"Lokasi: "+pathNames().join(" / "):"";
+ const node=current();
+ const fl=document.getElementById("folderList");fl.innerHTML="";
+ if(path.length){const back=document.createElement("button");back.className="back-row";back.textContent="←  Back";back.onclick=()=>{path.pop();render()};fl.append(back)}
+ (node.folders||[]).forEach(folder=>{const b=document.createElement("button");b.className="folder-row";b.innerHTML=svgFolder+`<span>${escapeHtml(folder.name)}</span>`;b.onclick=()=>{path.push(folder.id);render()};fl.append(b)});
+ if(!node.folders?.length&&!path.length){/* root can be empty */} 
+ const grid=document.getElementById("videoGrid");grid.innerHTML="";
+ (node.videos||[]).forEach(video=>{const card=document.createElement("div");card.className="video-card";const btn=document.createElement("button");btn.className="thumb";btn.setAttribute("aria-label","Buka "+video.name);const img=document.createElement("img");img.src=video.image;img.alt=video.name;btn.append(img);btn.insertAdjacentHTML("beforeend",playMarkup);btn.onclick=()=>openViewer(video);const name=document.createElement("div");name.className="filename";name.innerHTML=svgVideo+`<span>${escapeHtml(video.name)}</span>`;card.append(btn,name);grid.append(card)});
+ if(!node.folders?.length&&!node.videos?.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Folder ini masih kosong. Gunakan tombol Kelola untuk menambahkan konten.";grid.append(empty)}
+ renderAdminLists();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openViewer(v){document.getElementById("viewerImage").src=v.image;document.getElementById("viewer").classList.add("open");document.body.style.overflow="hidden"}
+function closeViewer(){document.getElementById("viewer").classList.remove("open");document.body.style.overflow=""}
+function openAdmin(){document.getElementById("adminPanel").classList.add("open");document.getElementById("editSiteName").value=data.siteName;renderAdminLists()}
+function closeAdmin(){document.getElementById("adminPanel").classList.remove("open")}
+function saveSiteName(){data.siteName=document.getElementById("editSiteName").value.trim()||"FILE EXPLORER";persist();render();alert("Nama website disimpan.")}
+function addFolder(){const name=document.getElementById("newFolderName").value.trim();if(!name)return alert("Masukkan nama folder.");current().folders.push({id:crypto.randomUUID(),name,folders:[],videos:[]});document.getElementById("newFolderName").value="";persist();render()}
+async function fileData(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+async function addVideo(){const name=document.getElementById("newVideoName").value.trim();const file=document.getElementById("newVideoImage").files[0];if(!name||!file)return alert("Isi nama file dan pilih gambar thumbnail.");const image=await fileData(file);current().videos.push({id:crypto.randomUUID(),name,image});document.getElementById("newVideoName").value="";document.getElementById("newVideoImage").value="";persist();render()}
+function renderAdminLists(){
+ const node=current(), f=document.getElementById("adminFolders"),v=document.getElementById("adminVideos");if(!f||!v)return;f.innerHTML="";v.innerHTML="";
+ (node.folders||[]).forEach((x,i)=>{const row=document.createElement("div");row.className="admin-item";row.innerHTML=`<span class="item-name">📁 ${escapeHtml(x.name)}</span><button onclick="editItem('folder','${x.id}')">Edit</button><button onclick="moveItem('folder','${x.id}',-1)">↑</button><button onclick="moveItem('folder','${x.id}',1)">↓</button><button onclick="deleteItem('folder','${x.id}')">Hapus</button>`;f.append(row)});
+ (node.videos||[]).forEach((x,i)=>{const row=document.createElement("div");row.className="admin-item";row.innerHTML=`<span class="item-name">▶ ${escapeHtml(x.name)}</span><button onclick="editItem('video','${x.id}')">Edit</button><button onclick="moveItem('video','${x.id}',-1)">↑</button><button onclick="moveItem('video','${x.id}',1)">↓</button><button onclick="deleteItem('video','${x.id}')">Hapus</button>`;v.append(row)});
+}
+function editItem(type,id){editTarget={type,id};const item=(type==="folder"?current().folders:current().videos).find(x=>x.id===id);document.getElementById("modalTitle").textContent=type==="folder"?"Edit folder":"Edit video";document.getElementById("modalName").value=item.name;document.getElementById("imageField").classList.toggle("hidden",type!=="video");document.getElementById("modalImage").value="";document.getElementById("editModal").classList.add("open")}
+function closeEdit(){document.getElementById("editModal").classList.remove("open")}
+async function saveEdit(){if(!editTarget)return;const arr=editTarget.type==="folder"?current().folders:current().videos;const item=arr.find(x=>x.id===editTarget.id);item.name=document.getElementById("modalName").value.trim()||item.name;if(editTarget.type==="video"){const file=document.getElementById("modalImage").files[0];if(file)item.image=await fileData(file)}persist();closeEdit();render()}
+function deleteItem(type,id){if(!confirm("Hapus item ini?"))return;const key=type==="folder"?"folders":"videos";current()[key]=current()[key].filter(x=>x.id!==id);persist();render()}
+function moveItem(type,id,delta){const arr=current()[type==="folder"?"folders":"videos"],i=arr.findIndex(x=>x.id===id),j=i+delta;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];persist();render()}
+function searchPrompt(){const q=prompt("Cari nama folder atau video:");if(!q)return;const hits=[];function walk(n,p){(n.folders||[]).forEach(f=>{if(f.name.toLowerCase().includes(q.toLowerCase()))hits.push("Folder: "+p.concat(f.name).join(" / "));walk(f,p.concat(f.name))});(n.videos||[]).forEach(v=>{if(v.name.toLowerCase().includes(q.toLowerCase()))hits.push("Video: "+p.join(" / ")+" — "+v.name)})}walk(data.root,[]);alert(hits.length?hits.join("\\n"):"Tidak ditemukan.")}
+function exportData(){const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jesika-intan-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){const file=ev.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!parsed.root||!parsed.siteName)throw 0;data=parsed;path=[];persist();render();alert("Cadangan berhasil diimpor.")}catch(e){alert("File cadangan tidak valid.")}};r.readAsText(file)}
+function resetDemo(){if(!confirm("Kembalikan seluruh isi ke contoh awal? Data saat ini akan diganti."))return;data=seed();path=[];persist();render();alert("Contoh awal dipulihkan.")}
+render();
+</script>
+</body>
+</html>

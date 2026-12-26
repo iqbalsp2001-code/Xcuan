@@ -89,6 +89,12 @@ button,input{font:inherit}button{cursor:pointer}
 .close-view{top:calc(14px + env(safe-area-inset-top));left:14px}
 .toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:50;background:#26262f;border:1px solid var(--line);border-radius:30px;padding:10px 16px;font-size:13px;white-space:nowrap;display:none}
 .toast.show{display:block}
+.signin-btn{display:grid;place-items:center}.signin-btn svg{width:18px;height:18px;fill:currentColor}
+.overlay{flex-direction:column}
+.overlay .media{position:relative;flex:1;min-height:0;width:100%}
+.ad-slot{flex:none;width:100%;display:grid;place-items:center;background:#101015;color:#77747f;font-size:13px;overflow:hidden;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
+.ad-slot iframe{width:100%;height:100%;border:0}
+.close-view{width:36px;height:36px;font-size:22px;background:#0004;opacity:.55}
 </style>
 </head>
 <body>
@@ -96,7 +102,7 @@ button,input{font:inherit}button{cursor:pointer}
   <header class="top">
     <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M10 4 12 6h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
     <div><div class="eyebrow">FOLDER</div><div class="brand-name" id="siteName">JESIKA INTAN</div></div>
-    <div class="top-actions"><button class="icon-btn" title="Cari" onclick="searchPrompt()">⌕</button></div>
+    <div class="top-actions"><button class="icon-btn" title="Cari" aria-label="Cari" onclick="searchPrompt()">⌕</button><button class="icon-btn signin-btn" title="Masuk" aria-label="Masuk" onclick="openAdmin()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></button></div>
   </header>
   <div id="breadcrumb" class="breadcrumb"></div>
   <h2 class="section-title">Folder</h2>
@@ -105,13 +111,26 @@ button,input{font:inherit}button{cursor:pointer}
   <div id="videoGrid" class="video-grid"></div>
 </div>
 
-<div class="toolbar"><button class="admin-toggle" onclick="openAdmin()">⚙ Kelola</button></div>
 
 <div class="overlay" id="viewer">
   <button class="close-view" aria-label="Tutup" onclick="closeViewer()">×</button>
-  <img id="viewerImage" alt="Pratinjau gambar penuh">
-  <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.2a1.1 1.1 0 0 1 0 1.8l-11 7.2c-.7.5-1.6 0-1.6-.9z"/></svg></div>
+  <div class="media">
+    <img id="viewerImage" alt="Pratinjau gambar penuh">
+    <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.2a1.1 1.1 0 0 1 0 1.8l-11 7.2c-.7.5-1.6 0-1.6-.9z"/></svg></div>
+  </div>
+  <div id="adSlot" class="ad-slot"></div>
 </div>
+
+<!-- ============================================================
+     TEMPEL KODE IKLAN ADSTERRA (BANNER / NATIVE) DI ANTARA
+     <template ...> dan </template> DI BAWAH INI.
+     data-tinggi = tinggi kotak iklan dalam piksel.
+     Contoh: banner 320x50 -> 60, banner 300x250 -> 260
+     ============================================================ -->
+<template id="kodeIklan" data-tinggi="60">
+
+</template>
+<!-- ==================== AKHIR KODE IKLAN ====================== -->
 
 <div class="login-page" id="loginPage">
  <form class="login-box" onsubmit="login(event)" novalidate>
@@ -218,7 +237,7 @@ function render(){
  if(!node.folders?.length&&!path.length){/* root can be empty */} 
  const grid=document.getElementById("videoGrid");grid.innerHTML="";
  (node.videos||[]).forEach(video=>{const card=document.createElement("div");card.className="video-card";const btn=document.createElement("button");btn.className="thumb";btn.setAttribute("aria-label","Buka "+video.name);const img=document.createElement("img");img.src=video.image;img.alt=video.name;btn.append(img);btn.insertAdjacentHTML("beforeend",playMarkup);btn.onclick=()=>openViewer(video);const name=document.createElement("div");name.className="filename";name.innerHTML=svgVideo+`<span>${escapeHtml(video.name)}</span>`;card.append(btn,name);grid.append(card)});
- if(!node.folders?.length&&!node.videos?.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Folder ini masih kosong. Gunakan tombol Kelola untuk menambahkan konten.";grid.append(empty)}
+ if(!node.folders?.length&&!node.videos?.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Folder ini masih kosong. Masuk lewat ikon di atas untuk menambahkan konten.";grid.append(empty)}
  renderAdminLists();
  peekVideos();
 }
@@ -227,8 +246,17 @@ function peekVideos(){const rows=[...document.querySelectorAll(".folder-row")],t
 let lastWidth=window.innerWidth;
 window.addEventListener("resize",()=>{if(window.innerWidth!==lastWidth){lastWidth=window.innerWidth;peekVideos()}});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openViewer(v){document.getElementById("viewerImage").src=v.image;document.getElementById("viewer").classList.add("open");document.body.style.overflow="hidden";const el=document.getElementById("viewer"),fs=el.requestFullscreen||el.webkitRequestFullscreen;if(fs)Promise.resolve(fs.call(el)).catch(()=>{})}
-function closeViewer(){if(document.fullscreenElement||document.webkitFullscreenElement){const ex=document.exitFullscreen||document.webkitExitFullscreen;Promise.resolve(ex.call(document)).catch(()=>{})}document.getElementById("viewer").classList.remove("open");document.body.style.overflow=""}
+function showAd(){
+ const slot=document.getElementById("adSlot"),tpl=document.getElementById("kodeIklan"),code=tpl.innerHTML.trim();
+ slot.style.height=(Number(tpl.dataset.tinggi)||60)+"px";slot.innerHTML="";
+ if(!code){slot.textContent="Iklan";return}
+ // iklan dijalankan terpisah agar tidak bisa membaca halaman atau password admin
+ const f=document.createElement("iframe");f.title="Iklan";f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox");
+ f.srcdoc='<!doctype html><meta charset="utf-8"><body style="margin:0;display:flex;justify-content:center">'+code;slot.append(f)}
+function openViewer(v){document.getElementById("viewerImage").src=v.image;showAd();document.getElementById("viewer").classList.add("open");document.body.style.overflow="hidden";history.pushState({viewer:true},"")}
+function hideViewer(){document.getElementById("viewer").classList.remove("open");document.getElementById("adSlot").innerHTML="";document.body.style.overflow=""}
+function closeViewer(){if(history.state&&history.state.viewer)history.back();else hideViewer()}
+window.addEventListener("popstate",hideViewer);
 function openAdmin(){if(!loaded){alert("Data belum termuat. Periksa internet lalu muat ulang halaman.");return}document.getElementById("loginUser").value="";document.getElementById("loginPass").value="";document.getElementById("loginError").classList.remove("show");document.getElementById("loginPage").classList.add("open");document.body.style.overflow="hidden";document.getElementById("loginUser").focus()}
 function closeLogin(){document.getElementById("loginPage").classList.remove("open");document.body.style.overflow=""}
 async function login(e){e.preventDefault();const u=document.getElementById("loginUser").value.trim(),p=document.getElementById("loginPass").value,err=document.getElementById("loginError"),btn=e.target.querySelector("[type=submit]"),show=m=>{err.textContent=m;err.classList.add("show")};
